@@ -23,48 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Software dropdown: click toggles open/closed on desktop and mobile.
-    const softwareMenu = document.querySelector('.software-menu');
-    const softwareToggle = document.querySelector('.software-menu-toggle');
-    const softwareDropdown = document.querySelector('.software-dropdown');
-
-    if (softwareMenu && softwareToggle && softwareDropdown) {
-        const closeSoftwareMenu = () => {
-            softwareMenu.classList.remove('open');
-            softwareToggle.setAttribute('aria-expanded', 'false');
-        };
-
-        softwareToggle.addEventListener('click', (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            const shouldOpen = !softwareMenu.classList.contains('open');
-            closeSoftwareMenu();
-            if (shouldOpen) {
-                softwareMenu.classList.add('open');
-                softwareToggle.setAttribute('aria-expanded', 'true');
-            }
-        });
-
-        softwareDropdown.addEventListener('click', (event) => {
-            if (event.target.closest('a')) {
-                closeSoftwareMenu();
-                if (navLinks) navLinks.classList.remove('open');
-                if (menuToggle) menuToggle.classList.remove('active');
-            }
-        });
-
-        document.addEventListener('click', (event) => {
-            if (!softwareMenu.contains(event.target)) closeSoftwareMenu();
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                closeSoftwareMenu();
-                softwareToggle.focus();
-            }
-        });
-    }
-
     // Smooth Scrolling & Navigation Interactivity
     const links = document.querySelectorAll('.nav-links a, .hero-actions a');
     links.forEach(link => {
