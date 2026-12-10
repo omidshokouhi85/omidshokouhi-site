@@ -1656,3 +1656,296 @@ height:260px;
 }
 
 }
+
+
+
+
+
+/* ===== Software dropdown: final navigation alignment and responsive behavior ===== */
+.nav-links { align-items: center; }
+.nav-links > li { display: flex; align-items: center; }
+.nav-links .software-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.nav-links .software-menu-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #222;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.7;
+    padding: 5px 0;
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.nav-links .software-menu-toggle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--transition-smooth);
+}
+.nav-links .software-menu-toggle:hover::after,
+.nav-links .software-menu-toggle:focus-visible::after,
+.software-menu.open .software-menu-toggle::after { width: 100%; }
+.software-menu-arrow {
+    display: inline-block;
+    font-size: .72em;
+    line-height: 1;
+    transition: transform .2s ease;
+}
+.software-menu.open .software-menu-arrow { transform: rotate(180deg); }
+
+/* Closed by default; only the click-controlled .open class reveals it. */
+.nav-links .software-dropdown {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 230px;
+    margin: 10px 0 0;
+    padding: 7px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    z-index: 9999;
+}
+.software-menu.open .software-dropdown { display: flex; }
+.nav-links .software-dropdown li {
+    display: block;
+    width: 100%;
+    text-align: right;
+}
+.nav-links .software-dropdown a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.7;
+    color: #222;
+    padding: 10px 12px;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    text-align: right;
+    white-space: nowrap;
+}
+.nav-links .software-dropdown a::after { display: none; }
+.nav-links .software-dropdown a:hover,
+.nav-links .software-dropdown a:focus-visible {
+    background: rgba(252,169,42,.12);
+    color: var(--primary-color);
+}
+.software-download-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+@media (max-width: 767px) {
+    .nav-links.open {
+        max-height: min(85vh, 900px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .nav-links > li { display: block; }
+    .nav-links .software-menu {
+        display: block;
+        width: 100%;
+    }
+    .nav-links .software-menu-toggle {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        line-height: 1.7;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+    }
+    .nav-links .software-menu-toggle::after { display: none; }
+    .nav-links .software-dropdown {
+        position: static;
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        background: #fafafa;
+    }
+    .nav-links .software-dropdown a {
+        justify-content: center;
+        white-space: normal;
+        padding: 12px 18px;
+        border-bottom: 1px solid #eee;
+    }
+}
+/* The fixed header must not cover the first line of the hero title. */
+.hero-section { padding-top: 125px; }
+@media (max-width: 1023px) {
+    .hero-section { padding-top: 115px; }
+}
+@media (max-width: 767px) {
+    .hero-section { padding-top: 100px; }
+}
+
+
+/* ===== Remote Access nested menu: align with the Windows/Office download row ===== */
+.nav-links .software-dropdown > li > a,
+.nav-links .software-dropdown > li > .remote-submenu-toggle {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+/* The icon/arrow occupies the same left column; both labels share the same right edge. */
+.nav-links .software-dropdown > li > a > span,
+.nav-links .software-dropdown > li > .remote-submenu-toggle > span:first-child {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    direction: rtl;
+    text-align: right;
+}
+
+.nav-links .software-dropdown > li > a > .software-download-icon,
+.nav-links .software-dropdown > li > .remote-submenu-toggle > .remote-submenu-arrow {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+}
+
+.nav-links .software-dropdown > li > .remote-submenu-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #222;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: right;
+    cursor: pointer;
+}
+
+.nav-links .software-dropdown > li > .remote-submenu-toggle:hover,
+.nav-links .software-dropdown > li > .remote-submenu-toggle:focus-visible,
+.nav-links .software-dropdown > li.remote-submenu-menu.open > .remote-submenu-toggle {
+    background: rgba(252,169,42,.12);
+    color: var(--primary-color);
+}
+
+.remote-submenu-arrow {
+    display: inline-block;
+    font-size: .75rem;
+    line-height: 1;
+    transition: transform .2s ease;
+}
+.remote-submenu-menu.open > .remote-submenu-toggle > .remote-submenu-arrow {
+    transform: rotate(180deg);
+}
+
+.nav-links .software-dropdown .remote-submenu {
+    display: none;
+    list-style: none;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 2px 0 5px;
+    padding: 5px 8px 5px 0;
+    background: #fafafa;
+    border-radius: 6px;
+}
+.remote-submenu-menu.open > .remote-submenu {
+    display: block;
+}
+
+.nav-links .software-dropdown .remote-submenu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    /* Keep both first-level rows identical in the mobile navigation drawer. */
+    .nav-links .software-dropdown > li > a,
+    .nav-links .software-dropdown > li > .remote-submenu-toggle {
+        grid-template-columns: 18px minmax(0, 1fr);
+        column-gap: 18px;
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 18px;
+        border-radius: 0;
+        border-bottom: 1px solid #eee;
+        white-space: normal;
+        text-align: right;
+    }
+
+    .nav-links .software-dropdown > li > a > span,
+    .nav-links .software-dropdown > li > .remote-submenu-toggle > span:first-child {
+        overflow-wrap: anywhere;
+    }
+
+    .nav-links .software-dropdown > li > .remote-submenu-toggle:hover,
+    .nav-links .software-dropdown > li > .remote-submenu-toggle:focus-visible,
+    .nav-links .software-dropdown > li.remote-submenu-menu.open > .remote-submenu-toggle {
+        background: rgba(252,169,42,.08);
+        color: #222;
+    }
+
+    .nav-links .software-dropdown .remote-submenu {
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .nav-links .software-dropdown .remote-submenu a {
+        justify-content: space-between;
+        padding: 11px 18px;
+        white-space: normal;
+    }
+}
