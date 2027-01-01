@@ -1,0 +1,102 @@
+/* Shared article drawer and corrected RTL software icon alignment */
+.mobile-nav-icon, .mobile-nav-heading, .mobile-nav-backdrop {display:none;}
+.nav-links .software-menu {position:relative;}
+.nav-links .software-menu-toggle, .nav-links .remote-submenu-toggle {font:inherit; cursor:pointer;}
+.nav-links .software-dropdown, .nav-links .remote-submenu {display:none; list-style:none;}
+.nav-links .software-menu.open > .software-dropdown, .nav-links .remote-submenu-menu.open > .remote-submenu {display:block;}
+.nav-links .software-dropdown {position:absolute; top:100%; right:0; min-width:230px; background:white; padding:8px; border-radius:12px; box-shadow:0 8px 24px #0002; z-index:100;}
+.nav-links .software-dropdown a, .nav-links .remote-submenu-toggle {display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:10px; border:0; background:transparent; text-align:right;}
+.software-download-icon {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8;}
+.software-menu-arrow {margin-inline-start:auto;}
+@media(max-width:767px){
+.main-header .header-container {position:relative;}
+.main-header .nav-links {position:absolute; top:100%; right:0; left:auto; width:min(86vw,360px); height:calc(100dvh - 100%); max-height:none; margin:0; padding:14px 12px 24px; background:#fffdf8; border-radius:0 0 0 28px; box-shadow:-12px 14px 35px #0003; overflow-y:auto; overflow-x:hidden; gap:5px; transform:translateX(105%); visibility:hidden; transition:transform .28s ease,visibility .28s; align-items:stretch; z-index:1002; display:flex; flex-direction:column; direction:rtl;}
+.main-header .nav-links.open {transform:translateX(0); visibility:visible; max-height:none;}
+.mobile-nav-backdrop.visible {display:block; position:fixed; inset:0; background:#0f141c73; z-index:999;}
+body.mobile-menu-open {overflow:hidden;}
+.main-header .mobile-nav-heading {display:flex; align-items:center; justify-content:space-between; padding:8px 12px 14px; border-bottom:2px solid var(--primary-color); margin-bottom:5px;}
+.mobile-nav-close {border:0; background:#f5e6cb; color:#222; border-radius:50%; width:38px; height:38px; font-size:26px; cursor:pointer;}
+.main-header .nav-links > li {display:block; width:100%; text-align:right;}
+.main-header .nav-links > li > a, .main-header .nav-links > .software-menu > .software-menu-toggle {display:flex; align-items:center; justify-content:flex-start; gap:12px; width:100%; padding:11px 14px; border:0; border-radius:14px; color:#222; background:white; box-sizing:border-box; min-height:48px; box-shadow:0 2px 8px #0001; text-align:right; direction:rtl;}
+.main-header .nav-links > li > a.active {background:#fff0d5;}
+.main-header .nav-links > li > a::after, .main-header .software-menu-toggle::after {display:none;}
+.mobile-nav-icon {display:block; width:22px; height:22px; flex:0 0 22px; fill:none; stroke:var(--primary-color); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.main-header .software-menu-toggle > .mobile-nav-icon {order:-1;}
+.main-header .software-menu-toggle > .software-menu-arrow {order:1; margin-inline-start:auto; margin-right:auto;}
+.main-header .nav-links .software-dropdown {position:static; width:100%; min-width:0; background:#f7f2e8; border-radius:12px; margin:6px 0; box-shadow:none; padding:8px;}
+.main-header .nav-links .software-dropdown a, .main-header .remote-submenu-toggle {white-space:normal; border-bottom:1px solid #e5ddcf;}
+.main-header .menu-toggle {min-width:44px; min-height:44px; align-items:center; justify-content:center;}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.main-header .nav-links{transition:none;}}
+
+/* ===== One identical hamburger menu on every page ===== */
+@media(max-width:767px){
+.main-header .nav-links, .main-header .nav-links button {font-family:'Vazirmatn',system-ui,-apple-system,sans-serif; line-height:1.7;}
+.main-header .mobile-nav-heading {color:#222; font-size:1rem;}
+.main-header .nav-links > li > a, .main-header .nav-links > .software-menu > .software-menu-toggle {font-size:1rem; font-weight:700; margin:0;}
+.main-header .nav-links > li > a[aria-current="page"] {background:#fff0d5;}
+.main-header .software-menu-arrow {transition:transform .2s;}
+.main-header .software-menu.open > .software-menu-toggle > .software-menu-arrow {transform:rotate(180deg);}
+.main-header .nav-links .software-dropdown > li {display:block; width:100%;}
+.main-header .nav-links .software-dropdown > li > a,
+.main-header .nav-links .software-dropdown > li > .remote-submenu-toggle,
+.main-header .nav-links .remote-submenu a {display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:46px; margin:0; padding:10px 14px; direction:rtl; text-align:right; font-size:.95rem; font-weight:700; color:#222; border:0; border-bottom:1px solid #e5ddcf; border-radius:8px; background:transparent;}
+.main-header .nav-links .remote-submenu-menu.open > .remote-submenu-toggle {background:#f8ecd8;}
+.main-header .nav-links .remote-submenu {position:static; width:100%; margin:0; padding:0; background:#fbfaf7; border-radius:8px; box-shadow:none;}
+.main-header .nav-links .remote-submenu a {font-size:.9rem;}
+.main-header .remote-submenu-arrow {transition:transform .2s;}
+.main-header .remote-submenu-menu.open > .remote-submenu-toggle > .remote-submenu-arrow {transform:rotate(180deg);}
+.main-header .software-download-icon {flex:0 0 18px;}
+}
+@media(max-width:767px){
+.main-header .menu-toggle {gap:5px;}
+.main-header .menu-toggle.active .bar:nth-child(1) {transform:translateY(8px) rotate(45deg);}
+.main-header .menu-toggle.active .bar:nth-child(2) {opacity:0;}
+.main-header .menu-toggle.active .bar:nth-child(3) {transform:translateY(-8px) rotate(-45deg);}
+}
+
+/* ===== Identical desktop navigation on every page ===== */
+@media(min-width:768px){
+.main-header .nav-links {align-items:center;}
+.main-header .nav-links > li {display:flex; align-items:center;}
+.main-header .nav-links > li > a,
+.main-header .nav-links .software-menu-toggle {appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:5px; position:relative; margin:0; padding:5px 0; border:0; border-radius:0; background:transparent; color:#222; font-family:'Vazirmatn',system-ui,-apple-system,sans-serif; font-size:1rem; font-weight:700; line-height:1.7; white-space:nowrap; cursor:pointer;}
+.main-header .nav-links .software-menu-toggle::after {content:''; position:absolute; bottom:0; right:0; width:0; height:2px; background:var(--primary-color); transition:width .3s;}
+.main-header .nav-links .software-menu-toggle:hover::after,
+.main-header .nav-links .software-menu-toggle:focus-visible::after,
+.main-header .nav-links .software-menu.open > .software-menu-toggle::after,
+.main-header .nav-links > li > a[aria-current="page"]::after {width:100%;}
+.main-header .software-menu-arrow, .main-header .remote-submenu-arrow {display:inline-block; font-size:.72rem; line-height:1; transition:transform .2s;}
+.main-header .software-menu.open > .software-menu-toggle > .software-menu-arrow,
+.main-header .remote-submenu-menu.open > .remote-submenu-toggle > .remote-submenu-arrow {transform:rotate(180deg);}
+.main-header .nav-links .software-dropdown {position:absolute; top:100%; right:0; left:auto; min-width:230px; margin:10px 0 0; padding:7px; background:#fff; border:1px solid #00000014; border-radius:8px; box-shadow:0 10px 25px #0000001f; z-index:9999; flex-direction:column;}
+.main-header .nav-links .software-menu.open > .software-dropdown {display:flex;}
+.main-header .nav-links .software-dropdown > li {display:block; width:100%;}
+.main-header .nav-links .software-dropdown > li > a,
+.main-header .nav-links .software-dropdown > li > .remote-submenu-toggle,
+.main-header .nav-links .remote-submenu a {display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:18px; width:100%; margin:0; padding:10px 12px; direction:rtl; text-align:right; border:0; border-radius:6px; background:transparent; color:#222; font-family:'Vazirmatn',system-ui,-apple-system,sans-serif; font-size:.95rem; font-weight:700; line-height:1.7; white-space:nowrap; cursor:pointer;}
+.main-header .nav-links .software-dropdown a::after {display:none;}
+.main-header .nav-links .remote-submenu {position:static; width:100%; margin:3px 0 0; padding:0; background:#fafafa; border:0; border-radius:6px; box-shadow:none;}
+.main-header .nav-links .remote-submenu a {font-size:.875rem;}
+.main-header .nav-links .software-dropdown a:hover,
+.main-header .nav-links .software-dropdown a:focus-visible,
+.main-header .nav-links .remote-submenu-toggle:hover,
+.main-header .nav-links .remote-submenu-menu.open > .remote-submenu-toggle {background:#fca92a1f; color:var(--primary-color);}
+.main-header .software-download-icon {flex:0 0 18px;}
+}
+@media(min-width:768px){.main-header .nav-links > li.mobile-nav-heading {display:none;}}
+
+/* ===== Social accounts and name at the bottom of the drawer ===== */
+.main-header .nav-links > li.mobile-nav-social {display:none;}
+@media(max-width:767px){
+.main-header .nav-links > li.mobile-nav-social {display:flex; flex-direction:column; align-items:center; flex-shrink:0; gap:10px; margin-top:12px; padding:18px 0 4px; border-top:1px solid #eadfca; text-align:center;}
+.main-header .mobile-nav-social-icons {display:flex; justify-content:center; gap:18px; direction:rtl;}
+.main-header .nav-links .mobile-nav-social-icons a {display:flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0; padding:0; border:0; border-radius:50%; color:#fff; box-shadow:0 6px 14px #0002; transition:transform .2s;}
+.main-header .nav-links .mobile-nav-social-icons a::after {display:none;}
+.main-header .nav-links .mobile-nav-social-icons a.tg {background:#229ed9;}
+.main-header .nav-links .mobile-nav-social-icons a.ig {background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);}
+.main-header .nav-links .mobile-nav-social-icons a.tw {background:#111;}
+.main-header .nav-links .mobile-nav-social-icons a:active {transform:scale(.92);}
+.main-header .mobile-nav-social-icons svg {width:22px; height:22px;}
+.main-header .mobile-nav-name {font-weight:700; font-size:1rem; color:#3f3f3f;}
+}
