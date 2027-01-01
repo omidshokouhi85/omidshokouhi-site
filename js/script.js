@@ -17,10 +17,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
 
     if (menuToggle && navLinks) {
+        const backdrop = document.createElement('div');
+        backdrop.className = 'mobile-nav-backdrop';
+        document.body.appendChild(backdrop);
+        const mobile = window.matchMedia('(max-width: 767px)');
+        const syncMenu = () => {
+            const open = mobile.matches && navLinks.classList.contains('open');
+            menuToggle.classList.toggle('active', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+            backdrop.classList.toggle('visible', open);
+            document.body.classList.toggle('mobile-menu-open', open);
+            navLinks.inert = mobile.matches && !open;
+        };
+        const closeMenu = () => {
+            navLinks.classList.remove('open');
+            syncMenu();
+        };
+        new MutationObserver(syncMenu).observe(navLinks, {attributes:true, attributeFilter:['class']});
         menuToggle.addEventListener('click', () => {
             navLinks.classList.toggle('open');
-            menuToggle.classList.toggle('active');
+            syncMenu();
         });
+        backdrop.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && mobile.matches && navLinks.classList.contains('open')) {
+                closeMenu(); menuToggle.focus();
+            }
+        });
+        mobile.addEventListener('change', closeMenu);
+        syncMenu();
     }
 
     // Software dropdown: click toggles open/closed on desktop and mobile.
@@ -75,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
                 closeSoftwareMenu();
-                softwareToggle.focus();
+                if (!window.matchMedia('(max-width: 767px)').matches) softwareToggle.focus();
             }
         });
     }
