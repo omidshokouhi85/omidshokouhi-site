@@ -10,12 +10,7 @@
     const menuToggle = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
     
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-            menuToggle.classList.toggle('active');
-        });
-    }
+
 
     // Smooth Scrolling & Navigation Interactivity
     const links = document.querySelectorAll('.nav-links a, .hero-actions a');
